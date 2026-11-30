@@ -1,4 +1,35 @@
 /* A single, calm opacity-led motion vocabulary. */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.language-changed) .hero h1 > span > b {
+    animation: heroFadeIn 1.15s ease-in-out both;
+  }
+  body:not(.language-changed) .hero h1 > span:nth-child(2) > b {
+    animation-delay: .12s;
+  }
+  body:not(.language-changed) .hero h1 > span:nth-child(3) > b {
+    animation-delay: .24s;
+  }
+  body:not(.language-changed) .hero h1 > span:nth-child(4) > b {
+    animation-delay: .36s;
+  }
+  body:not(.language-changed) .hero p {
+    animation: heroFadeIn 1.2s .5s both;
+  }
+  body:not(.language-changed) .hero .cta {
+    animation: heroFadeIn 1.2s .65s both;
+  }
+  .hero .cta:focus-visible {
+    opacity: 1!important;
+  }
+}
 @keyframes menuAppear {
   from {
     opacity: 0;

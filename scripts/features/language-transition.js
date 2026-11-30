@@ -11,6 +11,7 @@
         function applyLanguage() {
             if (requestedLanguage !== state.language) {
                 app.scroll.preservePosition(() => {
+                    document.body.classList.add('language-changed');
                     app.geometry.prepare();
                     app.localization.setLanguage(requestedLanguage);
                 });

@@ -1,20 +1,13 @@
 (function () {
     "use strict";
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches || !('animate' in Element.prototype))
+    if (reducedMotion.matches || !('animate' in Element.prototype) || !('IntersectionObserver' in window))
         return;
 
     function fadeIn(element, opacity) {
         if (!reducedMotion.matches)
             element.animate([{ opacity }, { opacity: 1 }], { duration: 950, easing: 'ease-in-out' });
     }
-
-    // Keep the hero readable from the first frame, even before its image arrives.
-    document.querySelectorAll('.hero-copy > h1, .hero-copy > p, .hero-copy > .cta')
-        .forEach(element => fadeIn(element, .78));
-
-    if (!('IntersectionObserver' in window))
-        return;
 
     const belowFold = new WeakSet();
     const observer = new IntersectionObserver(entries => {
