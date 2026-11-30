@@ -171,60 +171,6 @@
     gap: 8px;
     flex: none;
   }
-  header .language-switch,header:not(.solid):not(.menu-open) .language-switch {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    padding: 0;
-    gap: 0;
-    backdrop-filter: none;
-  }
-  header .language-switch .language-globe {
-    display: none;
-  }
-  header .language-options {
-    gap: 0;
-    position: relative;
-    align-items: center;
-  }
-  header .language-switch button {
-    min-width: 40px;
-    min-height: 44px;
-    padding: 0 7px;
-    border-radius: 0;
-    color: #786c5b;
-    font-size: 12px;
-    position: relative;
-  }
-  header .language-switch button[lang=ar] {
-    font-size: 12px;
-  }
-  header .language-switch button.active,header:not(.solid):not(.menu-open) .language-switch button.active {
-    background: transparent;
-    color: #815b25;
-    box-shadow: none;
-  }
-  header .language-switch button.active:after {
-    content: '';
-    position: absolute;
-    height: 1px;
-    bottom: 9px;
-    inset-inline: 9px;
-    background: #a47734;
-  }
-  header .language-switch button:not(.active):hover {
-    background: transparent;
-  }
-  header .language-options:after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 15px;
-    bottom: 15px;
-    width: 1px;
-    background: #c8b79e;
-    pointer-events: none;
-  }
   header .menu-toggle {
     border-color: #bca68055;
   }

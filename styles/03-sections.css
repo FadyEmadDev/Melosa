@@ -8,6 +8,7 @@
   display: flex;
   align-items: center;
   color: #fffdf6;
+  background-color: #514c42;
 }
 .hero-bg {
   position: absolute;
@@ -17,8 +18,6 @@
 }
 .hero-bg img {
   object-position: center;
-  transform: scale(1.04);
-  animation: heroZoom 5s var(--ease) forwards;
 }
 .hero:after {
   content: '';
@@ -47,16 +46,6 @@
 .hero h1 span b {
   display: block;
   font-weight: 400;
-  animation: lineIn 1.4s var(--ease) both;
-}
-.hero h1 span:nth-child(2) b {
-  animation-delay: .12s;
-}
-.hero h1 span:nth-child(3) b {
-  animation-delay: .24s;
-}
-.hero h1 span:nth-child(4) b {
-  animation-delay: .36s;
 }
 .hero h1 em {
   font-weight: 400;
@@ -66,11 +55,9 @@
   max-width: 37ch;
   font-size: clamp(14px,1.12vw,18px);
   line-height: 1.65;
-  animation: fadeIn 1.2s .5s both;
 }
 .hero .cta {
   margin-top: 30px;
-  animation: fadeIn 1.2s .65s both;
 }
 .scroll-cue {
   position: absolute;
@@ -250,7 +237,9 @@
   position: fixed;
   z-index: 50;
   inset: 0 auto auto 0;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   background: #c39a53;
   pointer-events: none;
 }

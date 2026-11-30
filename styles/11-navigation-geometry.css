@@ -18,6 +18,9 @@ header .header-contact {
   transform: translate(2px,-2px);
 }
 @media(min-width:1051px) {
+  html {
+    scroll-padding-top: 96px;
+  }
   header .nav {
     display: grid;
     grid-template-columns: repeat(5,minmax(0,1fr));

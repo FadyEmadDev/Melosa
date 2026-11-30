@@ -2,7 +2,10 @@
     "use strict";
     const { state, elements } = app;
     const { header, menu, toggle } = elements;
+    const menuImage = menu.querySelector('.menu-image img');
     function setMenu(open) {
+        if (open && !menuImage.hasAttribute('src'))
+            menuImage.src = menuImage.dataset.src;
         menu.classList.toggle('open', open);
         menu.inert = !open;
         header.classList.toggle('menu-open', open);

@@ -12,19 +12,7 @@
 }
 .hero h1 span b {
   display: block;
-  animation-name: heroTypeReveal;
-  transform-origin: bottom;
   overflow: visible;
-}
-@keyframes heroTypeReveal {
-  from {
-    opacity: 0;
-    transform: translateY(.25em);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 .hero-copy {
   padding-bottom: 60px;

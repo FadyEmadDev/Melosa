@@ -1,68 +1,76 @@
-/* Clear, accessible language selector; fixed reading order for both locales. */
+/* Segmented language control with the same geometry in both locales. */
 header .language-switch {
+  --switch-bg: #f0e7d9;
+  --switch-border: #d4bea0;
+  --switch-text: #5a4733;
+  --switch-icon: #765526;
+  --switch-hover: #e4d5bf;
+  --switch-active: #fffaf1;
+  --switch-active-text: #61421c;
   direction: ltr;
-  display: flex;
+  display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 8px;
-  border: 1px solid #ffffff60;
-  background: #231c1729;
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
-  padding: 4px 5px 4px 10px;
-  color: #fff;
-  flex-shrink: 0;
-  transition: background .35s,border-color .35s,color .35s;
+  padding: 3px 3px 3px 11px;
+  border: 1px solid var(--switch-border);
+  border-radius: 999px;
+  background: var(--switch-bg);
+  color: var(--switch-text);
+  transition: background-color .2s,border-color .2s,color .2s;
+}
+@media(min-width:701px) {
+  header:not(.solid):not(.menu-open) .language-switch {
+    --switch-bg: #2c241ce6;
+    --switch-border: #f7e7c760;
+    --switch-text: #fff8ed;
+    --switch-icon: #e4c58c;
+    --switch-hover: #ffffff20;
+    --switch-active: #f4e5c9;
+    --switch-active-text: #3d2a17;
+  }
 }
 .language-globe {
   width: 17px;
   height: 17px;
   flex: none;
-  opacity: .9;
+  color: var(--switch-icon);
 }
 .language-options {
   display: flex;
-  align-items: center;
   gap: 2px;
 }
 header .language-switch button {
   display: grid;
   place-items: center;
-  min-width: 39px;
-  min-height: 34px;
-  padding: 3px 8px;
-  border-radius: 18px;
-  opacity: 1;
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
+  width: 43px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
   color: inherit;
-  transition: background .3s,color .3s,transform .3s;
-  line-height: 1.2;
+  opacity: 1;
+  font: 700 11px/1 var(--sans);
+  letter-spacing: .04em;
+  transition: background-color .18s,color .18s,box-shadow .18s;
 }
 header .language-switch button[lang=ar] {
-  font-family: Cairo,'Noto Sans Arabic',Arial,sans-serif;
-  font-size: 12px;
+  width: 51px;
+  font: 700 12px/1 Cairo,'Noto Sans Arabic',Arial,sans-serif;
+  letter-spacing: normal;
 }
-header .language-switch button.active,header:not(.solid):not(.menu-open) .language-switch button.active {
-  background: #f4ead7;
-  color: #392c20;
-  box-shadow: 0 1px 3px #241b1714;
+header .language-switch button[aria-pressed="true"] {
+  background: var(--switch-active);
+  color: var(--switch-active-text);
+  box-shadow: 0 1px 3px #392b2133;
 }
-header .language-switch button:not(.active):hover {
-  background: #ffffff24;
-}
-header.solid .language-switch,header.menu-open .language-switch {
-  background: #eee5d8;
-  border-color: #bca68070;
-  color: var(--ink);
-}
-header.solid .language-switch button.active,header.menu-open .language-switch button.active {
-  background: #fffaf0;
-  color: #71501e;
+@media(hover:hover) {
+  header .language-switch button[aria-pressed="false"]:hover {
+    background: var(--switch-hover);
+  }
 }
 header .language-switch button:focus-visible {
-  outline: 2px solid #c9a05a;
-  outline-offset: 2px;
+  outline: 2px solid #ad7d36;
+  outline-offset: -3px;
 }
 @media(min-width:1051px) and (max-width:1300px) {
   header {
@@ -76,28 +84,19 @@ header .language-switch button:focus-visible {
   }
 }
 @media(max-width:700px) {
-  header .language-switch,header:not(.solid):not(.menu-open) .language-switch {
-    background: #eee5d8;
-    border-color: #bca68070;
-    color: var(--ink);
-    backdrop-filter: none;
-  }
-  header .language-switch button.active,header:not(.solid):not(.menu-open) .language-switch button.active {
-    background: #fffaf0;
-    color: #71501e;
+  header .language-switch {
+    padding: 2px 2px 2px 7px;
+    gap: 4px;
   }
   .language-globe {
     width: 15px;
     height: 15px;
   }
-  header .language-switch {
-    padding-inline-start: 7px;
-    gap: 4px;
-  }
   header .language-switch button {
-    min-width: 32px;
-    min-height: 36px;
-    padding-inline: 5px;
+    width: 38px;
+  }
+  header .language-switch button[lang=ar] {
+    width: 46px;
   }
   header .actions {
     gap: 10px;
@@ -125,12 +124,6 @@ header .language-switch button:focus-visible {
   }
 }
 @media(max-width:350px) {
-  header .language-globe {
-    display: none;
-  }
-  header .language-switch {
-    padding: 3px;
-  }
   .hero h1 {
     font-size: clamp(40px,12.3vw,48px);
   }

@@ -21,10 +21,14 @@ class LocalReferences(HTMLParser):
         attrs = dict(attrs)
         if tag == 'html':
             self.language, self.direction = attrs.get('lang'), attrs.get('dir')
-        for key in ('src', 'href', 'srcset'):
+        for key in ('src', 'href', 'data-src'):
             value = attrs.get(key, '')
             if value and not value.startswith(('https:', 'http:', '#', 'data:', 'mailto:')):
                 self.paths.append(value)
+        for key in ('srcset', 'imagesrcset'):
+            for candidate in attrs.get(key, '').split(','):
+                if candidate.strip():
+                    self.paths.append(candidate.split()[0])
 
 
 def check():
@@ -32,7 +36,7 @@ def check():
     for name, expected in manifest.items():
         assert hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest() == expected, name
     parser = LocalReferences()
-    parser.feed((ROOT / 'index.html').read_text())
+    parser.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
     assert (parser.language, parser.direction) == ('en', 'ltr')
     for path in parser.paths:
         assert (ROOT / path).is_file(), path

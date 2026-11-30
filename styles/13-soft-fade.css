@@ -1,34 +1,10 @@
 /* A single, calm opacity-led motion vocabulary. */
-@keyframes heroTypeReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @keyframes menuAppear {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
-  }
-}
-@keyframes heroZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1);
   }
 }
 @keyframes scrollLine {
@@ -40,24 +16,6 @@
     opacity: 1;
     transform: none;
   }
-}
-.hero-bg img {
-  transform: none;
-  animation: none;
-}
-.hero h1 span b {
-  animation-duration: 1.15s;
-  animation-timing-function: ease-in-out;
-}
-.reveal-ready .reveal:not(.seen),.reveal-ready .photo.reveal:not(.seen) {
-  transform: none;
-  clip-path: none;
-  opacity: 0;
-}
-.reveal,.photo.reveal {
-  transform: none;
-  clip-path: none;
-  transition: opacity .95s ease-in-out;
 }
 .mobile-menu,.mobile-menu.open {
   transform: none;
@@ -79,9 +37,6 @@
 body.language-fading .hero-copy,body.language-fading .scroll-cue,body.language-fading main>section:not(.hero),body.language-fading footer,body.language-fading .nav,body.language-fading .header-contact>span,body.language-fading .mobile-menu .menu-intro,body.language-fading .mobile-menu a,body.language-fading dialog .dialog-inner {
   opacity: 0;
   transition-duration: .26s;
-}
-body.language-changed .hero h1 span b,body.language-changed .hero p,body.language-changed .hero .cta {
-  animation: none;
 }
 body.language-fading .mobile-menu a,body.language-fading .mobile-menu .menu-intro {
   animation: none;

@@ -110,13 +110,6 @@ p {
 header .nav a {
   min-width: 0;
 }
-header .language-switch button,header .language-switch button[lang=ar] {
-  font-size: 12px;
-}
-header .language-switch button {
-  width: 44px;
-  min-width: 44px;
-}
 .footer-bottom {
   min-width: 0;
 }
@@ -141,6 +134,14 @@ header .language-switch button {
   animation: none!important;
   transition: none!important;
   scroll-behavior: auto!important;
+}
+.viewport-measure {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
 }
 @media(max-width:1050px) {
   :root {
@@ -196,10 +197,6 @@ header .language-switch button {
   }
   .experience-copy h2,[dir=rtl] .experience-copy h2 {
     max-width: 100%;
-  }
-  header .language-switch button {
-    width: 40px;
-    min-width: 40px;
   }
 }
 @media(max-width:350px) {

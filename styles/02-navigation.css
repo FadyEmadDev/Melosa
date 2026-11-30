@@ -5,16 +5,15 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(20px,2vw,34px) var(--pad);
+  padding: 14px var(--pad);
   gap: 3vw;
   color: #fff;
-  transition: background .5s,color .5s,padding .5s,box-shadow .5s;
+  transition: background .25s,color .25s,box-shadow .25s;
 }
 header.solid,header.menu-open {
   color: var(--ink);
   background: #f6f0e7;
   box-shadow: 0 1px 0 #30241c12;
-  padding-block: 14px;
 }
 .logo {
   width: clamp(138px,14vw,230px);
@@ -48,7 +47,7 @@ header.solid,header.menu-open {
   transform-origin: left;
   transition: transform .35s;
 }
-.nav a:hover:after,.nav a[aria-current=true]:after {
+.nav a:hover:after,.nav a[aria-current="location"]:after {
   transform: scaleX(1);
 }
 .actions {
@@ -74,9 +73,6 @@ header.solid,header.menu-open {
 .languages button.active {
   opacity: 1;
   color: #b18a49;
-}
-header:not(.solid):not(.menu-open) .languages button.active {
-  color: #fff;
 }
 .header-contact {
   background: #f4ede4;

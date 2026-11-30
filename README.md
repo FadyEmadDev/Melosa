@@ -1,6 +1,6 @@
 # MELOSA Real Estate — Clean Code / Layered Frontend
 
-Refactor of the approved **MELOSA English Default** release. This is a static, framework-free frontend. The original visual design, content, assets, style rule order, animation timing, RTL/LTR layout, and English-on-load behavior are retained. No build step, npm install, or new runtime dependencies are required.
+MELOSA is a static, framework-free frontend that opens in English and supports Arabic. No build step, npm install, or new runtime dependencies are required.
 
 ## Run locally
 
@@ -10,19 +10,19 @@ Extract the ZIP and open `index.html` in a normal browser. Alternatively, from t
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`. Upload the complete project directory to static hosting; retain relative paths. Google Fonts continue to load externally, as in the approved release.
+Then visit `http://localhost:8000/`. Upload the complete project directory to static hosting and retain relative paths. Google Fonts load in the background, with system fonts available immediately.
 
 ## Project layers
 
 ```text
 MELOSA-Clean-Code/
 ├── index.html                     # Presentation / semantic page markup
-├── assets/                        # Original logo, texture, responsive images
+├── assets/                        # Logo, texture, optimized responsive images
 ├── styles/                        # Design system, layout, components, motion
 │   ├── 01-foundation.css          # Tokens, reset, shared components
 │   ├── 02-navigation.css         # Header, nav, mobile menu base
 │   ├── 03-sections.css           # Landing page sections and footer
-│   ├── 04-motion-base.css        # Base reveal motion
+│   ├── 04-motion-base.css        # Base scroll indicator motion
 │   ├── 05-dialogs.css            # Contact and legal dialog presentation
 │   ├── 06-rtl-base.css           # Initial Arabic direction rules
 │   ├── 07-responsive-base.css    # Breakpoints and base reduced motion
@@ -37,23 +37,22 @@ MELOSA-Clean-Code/
 │   ├── core/                      # Namespace, state, DOM references
 │   ├── content/                   # Translation dictionaries
 │   ├── features/                  # Localization and language transitions
-│   ├── ui/                        # Mobile menu, scroll, reveal, dialogs
-│   ├── layout/                    # Shared bilingual geometry calculations
-│   └── main.js                    # Initial language application
+│   ├── ui/                        # Mobile menu, scroll, dialogs
+│   └── layout/                    # Shared bilingual geometry calculations
 └── tests/                         # Asset integrity and static validation
 ```
 
 ### Dependency boundaries
 
-The HTML is the presentation layer and the canonical English copy. `scripts/content/translations.js` holds the Arabic translations and captures the original English markup on startup. `core/state.js` owns the shared language and common DOM references. Localization applies translated text and direction, transitions coordinate the existing fade, UI files handle interaction, and `layout/geometry.js` measures both locales and reserves common dimensions. Classic scripts use a single `window.MELOSA` namespace and private closures; they load in dependency order at the end of the document. This preserves direct-file usage without adding module-server requirements.
+The HTML contains the canonical English copy. `scripts/content/translations.js` holds the Arabic translations and captures the English markup on startup. `core/state.js` owns the shared language and common DOM references. Localization applies translated text and direction, transitions coordinate the fade, and `layout/geometry.js` reserves common dimensions starting with the first language switch. Deferred classic scripts use a single `window.MELOSA` namespace and run in dependency order. The site can also open directly from a local file.
 
 ### Maintaining the design
 
-CSS files are numbered intentionally: preserve their order in `index.html`. Existing cascade overrides and media-query precedence are retained rather than deleting or merging them, because this refactor must not alter the approved appearance. The page markup is retained verbatim outside extracted CSS and JS; this prevents whitespace and inline translation markup changes. The only CSS path adjustment is the texture reference, now relative to `styles/`. Image files are byte-identical to the prior release.
+Preserve the order of the numbered CSS files in `index.html` to keep cascade and media-query precedence. When changing the responsive hero image, keep the preload candidates and sizes in sync with the hero markup. Section photos use native lazy loading, and the mobile menu requests its photo the first time it opens.
 
 ### Validation
 
-Run `python tests/check-project.py` (Node.js is optional for JS syntax checks). Static checks passed: exact HTML markup outside extracted style/script elements, identical CSS rules/declarations and order after normalizing the relocated texture URL, original asset SHA-256 hashes, local file references, English/LTR initial markup, and JS syntax. A fresh visual and interactive Chromium regression test could not be completed because browser navigation was blocked by the execution environment. Pixel-perfect equivalence at runtime is therefore not independently verified in this release.
+Run `python tests/check-project.py` to check asset hashes, local file references, and the English/LTR default. The script also checks JavaScript syntax when Node.js is installed.
 
 ### Existing launch requirements (unchanged)
 
