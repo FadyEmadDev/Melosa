@@ -1,0 +1,46 @@
+[dir=rtl] body {
+  font-family: 'Cairo','Noto Sans Arabic',Arial,sans-serif;
+  line-height: 1.9;
+}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .mobile-menu a {
+  font-family: 'Cairo','Noto Sans Arabic',Arial,sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+[dir=rtl] .hero h1 {
+  font-size: clamp(48px,4.6vw,88px);
+  max-width: 13ch;
+  line-height: 1.35;
+}
+[dir=rtl] .hero h1 em {
+  font-style: normal;
+  font-weight: 600;
+}
+[dir=rtl] .hero:after {
+  background: linear-gradient(270deg,#1a1811aa, #1c17164d 50%,transparent 85%),linear-gradient(180deg,#191c2070,transparent 30%);
+}
+[dir=rtl] .eyebrow,[dir=rtl] .editorial,[dir=rtl] .scroll-cue {
+  letter-spacing: 0;
+}
+[dir=rtl] .arrow {
+  transform: scaleX(-1);
+}
+[dir=rtl] .cta:hover .arrow,[dir=rtl] .editorial:hover .arrow {
+  transform: scaleX(-1) translate(3px,-3px);
+}
+[dir=rtl] .experience .photo:after {
+  background: linear-gradient(270deg,transparent 72%,var(--ivory) 100%);
+}
+[dir=rtl] .experience-copy {
+  padding: 3.2vw 2.4vw 3vw var(--pad);
+}
+[dir=rtl] .philosophy {
+  padding: 2.5vw 3.3vw 2.5vw var(--pad);
+}
+[dir=rtl] .experience-copy h2 {
+  max-width: none;
+}
+[dir=rtl] .hero-bg img {
+  object-position: 66% center;
+}

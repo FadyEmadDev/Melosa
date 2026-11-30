@@ -1,0 +1,69 @@
+/* Arabic editorial hero: compact two-phrase composition with natural wrapping. */
+[dir=rtl] .hero {
+  height: auto;
+  min-height: clamp(570px,92svh,940px);
+  max-height: none;
+  align-items: center;
+}
+[dir=rtl] .hero-copy {
+  padding-top: clamp(116px,10vw,170px);
+  padding-bottom: 76px;
+}
+[dir=rtl] .hero h1 {
+  font-size: clamp(37px,3.2vw,64px);
+  font-weight: 500;
+  line-height: 1.42;
+  max-width: min(720px,47vw);
+  letter-spacing: 0;
+}
+[dir=rtl] .hero h1 span {
+  overflow: visible;
+  text-wrap: balance;
+}
+[dir=rtl] .hero h1 span b {
+  font-weight: 500;
+  line-height: inherit;
+}
+[dir=rtl] .hero p {
+  max-width: min(550px,45vw);
+  font-size: clamp(14px,1.0vw,17px);
+  line-height: 1.95;
+  margin-top: 20px;
+}
+[dir=rtl] .hero .cta {
+  margin-top: 23px;
+}
+@media(min-width:701px) and (max-width:1050px) {
+  [dir=rtl] .hero h1 {
+    max-width: 65vw;
+    font-size: clamp(36px,4.4vw,49px);
+  }
+  [dir=rtl] .hero p {
+    max-width: 55vw;
+  }
+}
+@media(max-width:700px) {
+  [dir=rtl] .hero {
+    height: auto;
+    min-height: max(530px,calc(91svh - 75px));
+    max-height: none;
+  }
+  [dir=rtl] .hero-copy {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+  [dir=rtl] .hero h1 {
+    font-size: clamp(30px,8.1vw,46px);
+    line-height: 1.48;
+    max-width: 100%;
+  }
+  [dir=rtl] .hero p {
+    max-width: 36ch;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 17px;
+  }
+  [dir=rtl] .hero .cta {
+    margin-top: 21px;
+  }
+}

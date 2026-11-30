@@ -1,0 +1,62 @@
+/* Stable navigation geometry in both languages; only the content is mirrored. */
+header {
+  direction: ltr;
+}
+header .nav a,header .header-contact {
+  line-height: 1.5;
+}
+header .header-contact {
+  width: clamp(124px,10.2vw,174px);
+  flex: none;
+  gap: 12px;
+  padding-inline: 12px;
+}
+[dir=rtl] header .arrow {
+  transform: none;
+}
+[dir=rtl] header .cta:hover .arrow {
+  transform: translate(2px,-2px);
+}
+@media(min-width:1051px) {
+  header .nav {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: clamp(8px,1vw,18px);
+    text-align: center;
+    min-width: 0;
+  }
+  header .nav a {
+    justify-self: center;
+    font-size: clamp(10px,.85vw,14px);
+  }
+  header .actions {
+    flex: none;
+    gap: clamp(12px,1.7vw,32px);
+  }
+  header .nav a:after {
+    inset-inline: 0;
+  }
+}
+@media(min-width:1051px) and (max-width:1300px) {
+  header {
+    padding-inline: 4vw;
+    gap: 1.4vw;
+  }
+  header .logo {
+    width: clamp(138px,13vw,170px);
+  }
+  header .nav {
+    gap: 6px;
+  }
+  header .nav a {
+    font-size: 11px;
+  }
+  header .actions {
+    gap: 12px;
+  }
+}
+@media(max-width:1050px) {
+  header .header-contact {
+    display: none;
+  }
+}

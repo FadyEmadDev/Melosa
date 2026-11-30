@@ -1,0 +1,222 @@
+@media(min-width:1800px) {
+  :root {
+    --pad: 9vw;
+  }
+}
+@media(max-width:1050px) {
+  header {
+    gap: 20px;
+  }
+  .nav,.header-contact {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .hero {
+    min-height: 650px;
+    height: 75svh;
+  }
+  .pillars {
+    padding-block: 45px;
+  }
+  .vision,.philosophy {
+    padding-block: 40px;
+  }
+  .experience-copy {
+    padding-inline-end: 5vw;
+  }
+  .footer {
+    padding-block: 40px 20px;
+  }
+  .footer-main {
+    grid-template-columns: 22% 32% 1fr;
+  }
+}
+@media(max-width:700px) {
+  :root {
+    --pad: 7vw;
+  }
+  html {
+    scroll-padding-top: 83px;
+  }
+  header,header.solid,header.menu-open {
+    background: var(--ivory);
+    color: var(--ink);
+    padding: 14px var(--pad);
+    height: 75px;
+    box-shadow: none;
+  }
+  header .logo {
+    width: 140px;
+  }
+  header:not(.solid):not(.menu-open) .languages button.active {
+    color: var(--gold);
+  }
+  .hero {
+    height: calc(91svh - 75px);
+    min-height: 530px;
+    max-height: 840px;
+    margin-top: 75px;
+    align-items: center;
+  }
+  .hero-bg img {
+    object-position: 58% center;
+  }
+  .hero:after {
+    background: linear-gradient(90deg,#1b1a1270,#1c17162e 75%),linear-gradient(0deg,#211b1960,transparent 50%);
+  }
+  .hero-copy {
+    padding-top: 15px;
+    padding-bottom: 45px;
+  }
+  .hero h1 {
+    font-size: clamp(52px,13vw,76px);
+    max-width: 9ch;
+  }
+  .hero p {
+    font-size: 13px;
+    max-width: 32ch;
+    margin-top: 23px;
+  }
+  .hero .cta {
+    margin-top: 24px;
+  }
+  .scroll-cue {
+    font-size: 9px;
+  }
+  .scroll-cue:after {
+    height: 28px;
+  }
+  .vision,.philosophy {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding: 40px var(--pad);
+  }
+  .vision h2,.philosophy h2 {
+    font-size: clamp(37px,8vw,52px);
+  }
+  .vision .photo {
+    aspect-ratio: 1.55;
+  }
+  .eyebrow {
+    margin-bottom: 16px;
+  }
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 38px;
+  }
+  .pillars .intro {
+    padding: 0;
+  }
+  .pillar {
+    border: 0;
+    border-top: 1px solid #997e5c33;
+    padding: 20px 0 0;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0 15px;
+  }
+  .pillar svg {
+    grid-row: 1/3;
+    width: 32px;
+    height: 32px;
+    margin-top: 4px;
+  }
+  .pillar h3 {
+    font-size: 30px;
+  }
+  .pillar p {
+    grid-column: 2;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .experience {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .experience .photo {
+    min-height: 0;
+    aspect-ratio: 1.16;
+  }
+  .experience .photo:after,[dir=rtl] .experience .photo:after {
+    background: linear-gradient(0deg,var(--ivory),transparent 20%);
+  }
+  .experience-copy,[dir=rtl] .experience-copy {
+    padding: 18px var(--pad) 40px;
+    align-self: stretch;
+  }
+  .experience-copy h2 {
+    max-width: 13ch;
+    font-size: clamp(40px,9vw,52px);
+  }
+  .philosophy,[dir=rtl] .philosophy {
+    padding: 34px var(--pad) 40px;
+  }
+  .philosophy .photo {
+    aspect-ratio: 1.7;
+  }
+  .footer-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+  .footer-brand {
+    padding: 0;
+    border: 0;
+  }
+  .footer-brand img {
+    max-width: 155px;
+  }
+  .footer-main h2 {
+    font-size: 44px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .footer-links {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .field.full {
+    grid-column: auto;
+  }
+  [dir=rtl] .hero h1 {
+    font-size: clamp(42px,10vw,62px);
+  }
+  [dir=rtl] .hero-bg img {
+    object-position: 60% center;
+  }
+  [dir=rtl] .hero:after {
+    background: linear-gradient(270deg,#1a1811a3,#1c17164d 75%);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration: .001s!important;
+    transition-duration: .001s!important;
+    scroll-behavior: auto!important;
+  }
+  .hero-bg img {
+    transform: none;
+  }
+  .reveal-ready .reveal:not(.seen) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

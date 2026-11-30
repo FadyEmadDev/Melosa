@@ -1,0 +1,209 @@
+/* One shared geometry system, independent of language. */
+:root {
+  --hero-heading: clamp(56px,min(5.2vw,9.1svh),108px);
+  --hero-leading: 1.16;
+  --heading-leading: 1.18;
+  --body-leading: 1.7;
+  --hero-min: 570px;
+  --hero-height: min(53vw,100svh);
+  --hero-max: 1100px;
+  --hero-top: clamp(100px,7vw,135px);
+  --hero-bottom: 60px;
+  --menu-font: clamp(29px,7vw,44px);
+}
+body,[dir=rtl] body {
+  line-height: var(--body-leading);
+}
+h1,h2,h3,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3 {
+  line-height: var(--heading-leading);
+}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3 {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.hero,[dir=rtl] .hero {
+  height: var(--hero-height);
+  min-height: var(--hero-min);
+  max-height: var(--hero-max);
+  align-items: center;
+}
+.hero-copy,[dir=rtl] .hero-copy {
+  padding-top: var(--hero-top);
+  padding-bottom: var(--hero-bottom);
+}
+.hero h1,[dir=rtl] .hero h1 {
+  font-size: var(--hero-heading);
+  line-height: var(--hero-leading);
+  max-width: none;
+  font-weight: 400;
+  overflow: visible;
+}
+.hero h1 span,[dir=rtl] .hero h1 span {
+  overflow: visible;
+  text-wrap: initial;
+}
+.hero h1 span b,[dir=rtl] .hero h1 span b {
+  font-weight: 400;
+  line-height: inherit;
+}
+.hero h1 em,[dir=rtl] .hero h1 em {
+  font-weight: 400;
+}
+.hero p,[dir=rtl] .hero p {
+  font-size: clamp(14px,1.12vw,18px);
+  line-height: var(--body-leading);
+  max-width: 22em;
+  margin-top: 23px;
+}
+.hero .cta,[dir=rtl] .hero .cta {
+  margin-top: 30px;
+}
+.hero-bg img,[dir=rtl] .hero-bg img {
+  object-position: center;
+}
+p {
+  max-width: 26em;
+}
+.experience-copy h2,[dir=rtl] .experience-copy h2 {
+  max-width: 100%;
+}
+.experience-copy,[dir=rtl] .experience-copy {
+  padding: 3.2vw 0 3vw;
+  padding-inline: 2.4vw var(--pad);
+}
+.philosophy,[dir=rtl] .philosophy {
+  padding: 2.5vw 0;
+  padding-inline: 3.3vw var(--pad);
+}
+.vision,.philosophy {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+}
+.philosophy {
+  grid-template-columns: minmax(0,42%) minmax(0,1fr);
+}
+.pillars {
+  grid-template-columns: minmax(0,1.16fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.82fr);
+}
+.experience {
+  grid-template-columns: minmax(0,65%) minmax(0,35%);
+}
+.eyebrow {
+  min-width: 0;
+}
+.eyebrow:after {
+  flex: none;
+}
+.cta,[dir=rtl] .cta {
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+.header-contact,[dir=rtl] .header-contact {
+  line-height: 1.5;
+}
+.form-action {
+  min-width: 200px;
+  justify-content: center;
+}
+.mobile-menu .cta {
+  width: 100%;
+}
+header .nav a {
+  min-width: 0;
+}
+header .language-switch button,header .language-switch button[lang=ar] {
+  font-size: 12px;
+}
+header .language-switch button {
+  width: 44px;
+  min-width: 44px;
+}
+.footer-bottom {
+  min-width: 0;
+}
+/* Measured bilingual slots reserve identical space without truncating translation. */
+[data-parity-slot] {
+  min-height: var(--shared-h,0px);
+}
+[data-parity-width] {
+  width: var(--shared-w,auto);
+  max-width: 100%;
+}
+[data-parity-section] {
+  min-height: var(--shared-section-h,0px);
+  height: var(--shared-section-h,auto);
+}
+.hero[data-parity-section] {
+  height: var(--shared-section-h,var(--hero-height));
+  min-height: max(var(--shared-section-h,0px),var(--hero-min));
+  max-height: none;
+}
+.parity-measuring *, .parity-measuring *::before,.parity-measuring *::after {
+  animation: none!important;
+  transition: none!important;
+  scroll-behavior: auto!important;
+}
+@media(max-width:1050px) {
+  :root {
+    --hero-min: 650px;
+    --hero-height: 75svh;
+  }
+  .experience-copy,[dir=rtl] .experience-copy {
+    padding-inline-end: 5vw;
+  }
+  .mobile-menu a:not(.cta),[dir=rtl] .mobile-menu a:not(.cta) {
+    font-size: var(--menu-font);
+    line-height: 1.35;
+    font-weight: 400;
+  }
+  .mobile-menu .cta,[dir=rtl] .mobile-menu .cta {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .mobile-menu .menu-intro,[dir=rtl] .mobile-menu .menu-intro {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+@media(max-width:700px) {
+  :root {
+    --hero-heading: clamp(42px,12.3vw,73px);
+    --hero-min: 575px;
+    --hero-height: calc(91svh - 75px);
+    --hero-max: none;
+    --hero-top: 20px;
+    --hero-bottom: 55px;
+  }
+  .hero p,[dir=rtl] .hero p {
+    font-size: 13px;
+    max-width: 22em;
+    line-height: var(--body-leading);
+    margin-top: 23px;
+  }
+  .hero .cta,[dir=rtl] .hero .cta {
+    margin-top: 24px;
+  }
+  .hero-bg img,[dir=rtl] .hero-bg img {
+    object-position: 58% center;
+  }
+  .experience-copy,[dir=rtl] .experience-copy {
+    padding: 18px var(--pad) 40px;
+  }
+  .philosophy,[dir=rtl] .philosophy {
+    padding: 34px var(--pad) 40px;
+  }
+  .pillars {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .experience-copy h2,[dir=rtl] .experience-copy h2 {
+    max-width: 100%;
+  }
+  header .language-switch button {
+    width: 40px;
+    min-width: 40px;
+  }
+}
+@media(max-width:350px) {
+  :root {
+    --hero-heading: clamp(40px,12.3vw,48px);
+  }
+}

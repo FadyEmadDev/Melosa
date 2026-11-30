@@ -1,0 +1,82 @@
+dialog {
+  border: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 0;
+  max-width: min(560px,calc(100% - 24px));
+  width: 100%;
+  max-height: 90dvh;
+  overflow: auto;
+  border-radius: 5px;
+  box-shadow: 0 20px 100px #211a1a38;
+}
+dialog::backdrop {
+  background: #17130f80;
+  backdrop-filter: blur(3px);
+}
+.dialog-inner {
+  padding: clamp(23px,4vw,45px);
+  position: relative;
+}
+.close {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 15px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+}
+.dialog-inner h2 {
+  margin-bottom: 12px;
+}
+.dialog-inner p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.field.full {
+  grid-column: 1/-1;
+}
+.field input,.field textarea,.field select {
+  background: #fffaf3;
+  border: 1px solid #bcab966b;
+  border-radius: 7px;
+  padding: 11px 12px;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 14px;
+}
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.form-note {
+  min-height: 1.2em;
+  color: #76501e;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.form-action {
+  margin-top: 15px;
+}
+.legal {
+  line-height: 1.8;
+}
+.legal h2 {
+  font-size: 42px;
+}
